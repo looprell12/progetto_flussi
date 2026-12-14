@@ -1,0 +1,43 @@
+cod_istat,comune,nome_cmto,provincia,zona_omogenea,area,unita_analisi
+001008,Alpignano,ALPIGNANO,TO,2,cintura,001008
+001045,Buttigliera Alta,BUTTIGLIERA ALTA,TO,2,cintura,001045
+001090,Collegno,COLLEGNO,TO,2,cintura,001090
+001099,Druento,DRUENTO,TO,2,cintura,001099
+001120,Grugliasco,GRUGLIASCO,TO,2,cintura,001120
+001189,Pianezza,PIANEZZA,TO,2,cintura,001189
+001211,Reano,REANO,TO,2,cintura,001211
+001219,Rivoli,RIVOLI,TO,2,cintura,001219
+001228,Rosta,ROSTA,TO,2,cintura,001228
+001241,Sangano,SANGANO,TO,2,cintura,001241
+001243,San Gillio,SAN GILLIO,TO,2,cintura,001243
+001276,Trana,TRANA,TO,2,cintura,001276
+001292,Venaria Reale,VENARIA REALE,TO,2,cintura,001292
+001302,Villarbasse,VILLARBASSE,TO,2,cintura,001302
+001024,Beinasco,BEINASCO,TO,3,cintura,001024
+001038,Bruino,BRUINO,TO,3,cintura,001038
+001051,Candiolo,CANDIOLO,TO,3,cintura,001051
+001058,Carignano,CARIGNANO,TO,3,cintura,001058
+001065,Castagnole Piemonte,CASTAGNOLE PIEMONTE,TO,3,cintura,001065
+001127,La Loggia,LA LOGGIA,TO,3,cintura,001127
+001156,Moncalieri,MONCALIERI,TO,3,cintura,001156
+001164,Nichelino,NICHELINO,TO,3,cintura,001164
+001168,None,NONE,TO,3,cintura,001168
+001171,Orbassano,ORBASSANO,TO,3,cintura,001171
+001178,Pancalieri,PANCALIERI,TO,3,cintura,001178
+001193,Piobesi Torinese,PIOBESI TORINESE,TO,3,cintura,001193
+001194,Piossasco,PIOSSASCO,TO,3,cintura,001194
+001214,Rivalta di Torino,RIVALTA DI TORINO,TO,3,cintura,001214
+001280,Trofarello,TROFARELLO,TO,3,cintura,001280
+001309,Vinovo,VINOVO,TO,3,cintura,001309
+001310,Virle Piemonte,VIRLE PIEMONTE,TO,3,cintura,001310
+001315,Volvera,VOLVERA,TO,3,cintura,001315
+001028,Borgaro Torinese,BORGARO TORINESE,TO,4,cintura,aggr_mappano
+001063,Caselle Torinese,CASELLE TORINESE,TO,4,cintura,aggr_mappano
+001130,Leini,LEINI,TO,4,cintura,aggr_mappano
+001236,San Benigno Canavese,SAN BENIGNO CANAVESE,TO,4,cintura,001236
+001249,San Mauro Torinese,SAN MAURO TORINESE,TO,4,cintura,001249
+001265,Settimo Torinese,SETTIMO TORINESE,TO,4,cintura,aggr_mappano
+001314,Volpiano,VOLPIANO,TO,4,cintura,001314
+001316,Mappano,MAPPANO,TO,4,cintura,aggr_mappano
+015146,Milano,,MI,,milano,015146
+001272,Torino,TORINO,TO,1,torino,001272

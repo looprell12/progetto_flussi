@@ -1,0 +1,13 @@
+# Dati grezzi: pesanti, si ricreano con gli script di download in src/
+data/raw/
+
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# File di sistema
+Thumbs.db
+desktop.ini
+.DS_Store
