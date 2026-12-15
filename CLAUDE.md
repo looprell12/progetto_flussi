@@ -103,6 +103,6 @@ figures/       figure finali del README
 
 Aggiorna questa sezione a fine sessione: ultimo passo completato, prossimo passo, problemi aperti.
 
-- Ultimo passo completato: passo 8, mappa dei rapporti tra coorti (src/08_mappa_coorti.py -> figures/mappa_coorti.png, data/clean/mappa_coorti.csv; confini ISTAT 2025). Prima: passo 7, approfondimenti prima del README (src/07_approfondimenti.py -> data/clean/approfondimenti_*.csv): scarto Torino - Italia per periodi, volumi con resto_cm, verifica della mortalità stimata e aggiustamento, ricambio generazionale delle donne 15-49 per Torino e Milano, segni dei profili per H1. resto_cm aggiunto ai passi 2-6. Commit 90a2d31 (passi 1-6) e 2b4c9ba (passo 7 e resto_cm).
-- Prossimo passo: passo 9, README in italiano (2-4 pagine) con domanda, risultati e limiti dichiarati.
+- Ultimo passo completato: passo 9, README in italiano (README.md), con numeri da data/clean/numeri_readme.csv e controllo in src/09_numeri_readme.py. Prima: passo 8, mappa dei rapporti tra coorti; passo 7, approfondimenti. Commit 90a2d31 (passi 1-6), 2b4c9ba (passo 7), 295340c (passo 8) e commit del passo 9.
+- Prossimo passo: eventuali revisioni del README. Facoltative: fase 2 (rete del pendolarismo) e fase 3 (modello di interazione spaziale, prezzi per H3).
 - Problemi aperti: data di costituzione di Mappano (ISTAT 18/04/2017, indicazioni di progetto 21/02/2017); file ISTAT delle variazioni aggiornato solo fino al 2024; dimensione in git dei file di data/clean (popolazione.csv, saldo_eta.csv); correzioni statistiche non separabili nel 2002-2018 e aggiustamento sopra il 25% per Torino nel 2019-2022; mortalità stimata sottostimata del 6,6% per resto_cm; altri motivi non disponibili nel bilancio ricostruito

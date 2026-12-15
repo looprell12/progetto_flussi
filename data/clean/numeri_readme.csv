@@ -1,0 +1,345 @@
+chiave,valore,valore_numerico,file,script,descrizione
+C_torino_2008,45.446,45446.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_torino_2025,32.879,32879.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_torino_2008_2025,"−27,7",-27.652598688553454,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+C_italia_2008,3.344.554,3344554.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_italia_2025,2.417.346,2417346.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_italia_2008_2025,"−27,7",-27.722919109692956,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+C_milano_2008,68.999,68999.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_milano_2025,57.000,57000.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_milano_2008_2025,"−17,4",-17.390107103001494,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+C_nord_ovest_2008,862.941,862941.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_nord_ovest_2025,638.543,638543.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_nord_ovest_2008_2025,"−26,0",-26.00386353180577,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+C_cintura_2008,35.151,35151.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_cintura_2025,24.224,24224.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_cintura_2008_2025,"−31,1",-31.08588660351057,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+R_torino_min,"0,936",0.9364807386054388,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+R_torino_max,"0,979",0.9792411246128186,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+R_cintura_min,"1,024",1.0239875279027744,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+R_cintura_max,"1,037",1.0368081033657681,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+R_resto_cm_min,"1,009",1.0093615484181693,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+R_resto_cm_max,"1,059",1.0592357948921005,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+scarto_italia_2008-2025_W,"−0,6",-0.6215042788145553,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_W,"−15,0",-14.957072439876384,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_W,"−14,3",-14.335568161061829,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_f,"+0,1",0.06415327514068814,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_f,"−19,5",-19.46068665056071,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_f,"−19,5",-19.5248399257014,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_R,"+0,7",0.6545965399908603,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_R,"+2,0",2.048693905493595,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_R,"+1,4",1.3940973655027347,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_scarto_totale,"+0,1",0.09724553631667021,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_scarto_totale,"−32,4",-32.36906518494358,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_scarto_totale,"−32,5",-32.46631072126025,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2019_W,"−0,4",-0.3609852090422194,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2019_W,"−5,1",-5.115976163376779,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2019_W,"−4,8",-4.754990954334559,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2019_f,"+1,3",1.2627433870622262,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2019_f,"−8,5",-8.492623474077687,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2019_f,"−9,8",-9.755366861139914,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2019_R,"−0,7",-0.6843882573855529,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2019_R,"−2,3",-2.3204835296672424,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2019_R,"−1,6",-1.6360952722816895,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2019_scarto_totale,"+0,2",0.21736992063452476,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2019_scarto_totale,"−15,9",-15.929083167121583,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2019_scarto_totale,"−16,1",-16.146453087756107,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2019-2025_W,"−0,3",-0.26051906977233585,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2019-2025_W,"−9,8",-9.841096276499606,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2019-2025_W,"−9,6",-9.58057720672727,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2019-2025_f,"−1,2",-1.198590111921538,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2019-2025_f,"−11,0",-10.968063176483023,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2019-2025_f,"−9,8",-9.769473064561485,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2019-2025_R,"+1,3",1.3389847973764124,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2019-2025_R,"+4,4",4.369177435160837,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2019-2025_R,"+3,0",3.0301926377844244,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2019-2025_scarto_totale,"−0,1",-0.12012438431785455,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2019-2025_scarto_totale,"−16,4",-16.439982017821997,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2019-2025_scarto_totale,"−16,3",-16.319857633504142,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_senza_2020_2021_W,"−0,5",-0.4553773702291153,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_senza_2020_2021_W,"−11,5",-11.519402728995232,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_senza_2020_2021_W,"−11,1",-11.064025358766116,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_senza_2020_2021_f,"+1,0",0.9868640273495544,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_senza_2020_2021_f,"−15,0",-14.99055204815849,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_senza_2020_2021_f,"−16,0",-15.977416075508044,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_senza_2020_2021_R,"−0,1",-0.1283805541997257,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_senza_2020_2021_R,"−0,3",-0.2722189081300605,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_senza_2020_2021_R,"−0,1",-0.1438383539303348,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_2008-2025_senza_2020_2021_scarto_totale,"+0,4",0.40310610292007,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_torino_2008-2025_senza_2020_2021_scarto_totale,"−26,8",-26.782173685283972,data/clean/scarto_torino.csv,src/06_scomposizione.py,"Torino, punti log x 100"
+dlnC_italia_2008-2025_senza_2020_2021_scarto_totale,"−27,2",-27.185279788204042,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_W,"−3,4",-3.37903731800715,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_W,"−11,6",-11.578035121869235,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_f,"+0,4",0.4446934231776112,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_f,"−19,9",-19.90538007373832,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_R,"+0,7",0.6810091135031491,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_R,"+1,4",1.367684791990446,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_scarto_totale,"−2,3",-2.2533347813261884,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_scarto_totale,"−30,1",-30.11573040361739,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2019_W,"−1,6",-1.5579420902938068,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2019_W,"−3,6",-3.558034073082972,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2019_f,"−0,1",-0.05001117743090866,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2019_f,"−8,4",-8.442612296646779,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2019_R,"−1,0",-1.0261965124494434,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2019_R,"−1,3",-1.294287017217799,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2019_scarto_totale,"−2,6",-2.6341497801739777,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2019_scarto_totale,"−13,3",-13.294933386947605,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2019-2025_W,"−1,8",-1.821095227713343,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2019-2025_W,"−8,0",-8.020001048786263,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2019-2025_f,"+0,5",0.49470460060851984,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2019-2025_f,"−11,5",-11.462767777091543,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2019-2025_R,"+1,7",1.7072056259525923,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2019-2025_R,"+2,7",2.6619718092082447,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2019-2025_scarto_totale,"+0,4",0.38081499884778935,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2019-2025_scarto_totale,"−16,8",-16.820797016669786,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_senza_2020_2021_W,"−2,8",-2.786595668780123,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_senza_2020_2021_W,"−8,7",-8.732807060215109,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_senza_2020_2021_f,"+0,6",0.6492538411610127,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_senza_2020_2021_f,"−15,6",-15.639805889319502,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_senza_2020_2021_R,"−0,5",-0.501306043613785,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_senza_2020_2021_R,"+0,2",0.22908713548372445,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_nord_ovest_2008-2025_senza_2020_2021_scarto_totale,"−2,6",-2.638647871232891,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_nord_ovest_2008-2025_senza_2020_2021_scarto_totale,"−24,1",-24.14352581405108,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_W,"−18,4",-18.448925638976554,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_W,"+3,5",3.49185319910017,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_f,"+5,6",5.617129595934189,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_f,"−25,1",-25.077816246494898,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_R,"−0,4",-0.4331947514946765,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_R,"+2,5",2.4818886569882714,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_scarto_totale,"−13,3",-13.264990794537113,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_scarto_totale,"−19,1",-19.104074390406467,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2019_W,"−8,2",-8.163301430506742,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2019_W,"+3,0",3.0473252671299633,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2019_f,"+2,4",2.3988918797016368,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2019_f,"−10,9",-10.891515353779324,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2019_R,"−9,9",-9.867125625857135,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2019_R,"+7,5",7.546642096189891,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2019_scarto_totale,"−15,6",-15.631535176662048,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2019_scarto_totale,"−0,3",-0.2975479904595346,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2019-2025_W,"−10,3",-10.285624208469812,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2019-2025_W,"+0,4",0.4445279319702067,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2019-2025_f,"+3,2",3.2182377162325526,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2019-2025_f,"−14,2",-14.186300892715575,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2019-2025_R,"+9,4",9.433930874362458,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2019-2025_R,"−5,1",-5.064753439201621,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2019-2025_scarto_totale,"+2,4",2.3665443821249355,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2019-2025_scarto_totale,"−18,8",-18.806526399946932,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_senza_2020_2021_W,"−14,2",-14.171414525066162,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_senza_2020_2021_W,"+2,7",2.65201179607093,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_senza_2020_2021_f,"+5,2",5.202138395488554,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_senza_2020_2021_f,"−20,2",-20.192690443647045,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_senza_2020_2021_R,"−6,2",-6.197140693676246,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_senza_2020_2021_R,"+5,9",5.924921785546186,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_milano_2008-2025_senza_2020_2021_scarto_totale,"−15,2",-15.166416823254103,data/clean/scarto_torino.csv,src/06_scomposizione.py,punti log x 100
+dlnC_milano_2008-2025_senza_2020_2021_scarto_totale,"−11,6",-11.615756862029869,data/clean/scarto_torino.csv,src/06_scomposizione.py,"area di confronto, punti log x 100"
+scarto_italia_periodo_2008-2018_scarto_totale,"+1,9",1.8863212655816142,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2018_W,"−0,2",-0.2293794871045307,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2018_f,"+2,1",2.090161548140257,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2018_R,"0,0",0.025539204545853636,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2018-2019_scarto_totale,"−1,7",-1.6689513449470894,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2018-2019_W,"−0,1",-0.1316057219376887,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2018-2019_f,"−0,8",-0.8274181610780307,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2018-2019_R,"−0,7",-0.7099274619314063,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2025_scarto_totale,"−0,1",-0.12012438431785455,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2025_W,"−0,3",-0.26051906977233585,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2025_f,"−1,2",-1.198590111921538,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2025_R,"+1,3",1.3389847973764124,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2025_scarto_totale,"+0,1",0.09724553631667021,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2025_W,"−0,6",-0.6215042788145553,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2025_f,"+0,1",0.06415327514068814,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2008-2025_R,"+0,7",0.6545965399908602,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2020_scarto_totale,"+0,5",0.5384884230094755,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2020_W,"−0,4",-0.39227791455562766,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2020_f,"+0,2",0.1504595986936863,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+scarto_italia_periodo_2019-2020_R,"+0,8",0.7803067388716265,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_delta_ln_W,"−15,0",-14.957072439876379,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_ricambio_generazionale_log,"−32,6",-32.611691001200874,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_saldo_migratorio_log,"+17,7",17.65461856132451,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_2008,195.944,195943.83333333334,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
+W_torino_2025,168.723,168722.83333333334,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
+W_milano_delta_ln_W,"+3,5",3.491853199100134,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_milano_ricambio_generazionale_log,"−31,7",-31.666336932027804,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_milano_saldo_migratorio_log,"+35,2",35.15819013112793,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_milano_2008,281.114,281114.5,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
+W_milano_2025,291.104,291104.0,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
+W_torino_meno_milano_delta_ln_W,"−18,4",-18.44892563897651,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_meno_milano_ricambio_generazionale_log,"−0,9",-0.9453540691730709,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_meno_milano_saldo_migratorio_log,"−17,5",-17.50357156980342,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+vol_bambini_0_5_2008_2018_torino,−7.334,-7334.321012899998,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2008_2018_cintura,+3.214,3213.6369091,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2008_2018_resto_cm,+2.605,2605.1848666999995,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2008_2018_anni_non_interpretabili,0,0.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+rapporto_2008_2018_cintura,"0,44",0.4381642013552015,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2008_2018_resto_cm,"0,36",0.35520464159093396,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2008_2018_cintura_piu_resto,"0,79",0.7933688429461354,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_torino,−607,-606.6280549000003,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_cintura,+1.526,1525.7872204000005,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_resto_cm,+2.419,2418.6589855999996,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_anni_non_interpretabili,4,4.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+rapporto_2019_2024_cintura,"2,52",2.5151939612346466,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2019_2024_resto_cm,"3,99",3.9870542848512076,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2019_2024_cintura_piu_resto,"6,50",6.502248246085855,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_senza_2020_2021_torino,−518,-517.8028013000003,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_senza_2020_2021_cintura,+964,963.7777254,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_senza_2020_2021_resto_cm,+1.536,1535.8989158000004,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_bambini_0_5_2019_2024_senza_2020_2021_anni_non_interpretabili,2,2.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+rapporto_2019_2024_senza_2020_2021_cintura,"1,86",1.861283336011955,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2019_2024_senza_2020_2021_resto_cm,"2,97",2.966185026314958,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,guadagno / perdita di Torino
+rapporto_2019_2024_senza_2020_2021_cintura_piu_resto,"4,83",4.827468362326914,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2008_2018_torino,+13.958,13958.428043599992,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2008_2018_cintura,+11.683,11683.119175300002,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2008_2018_resto_cm,+11.814,11814.327917000002,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2008_2018_anni_non_interpretabili,0,0.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_torino,+23.391,23390.957773999995,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_cintura,+3.648,3647.9787905000017,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_resto_cm,+5.462,5462.0257445,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_anni_non_interpretabili,4,4.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_senza_2020_2021_torino,+20.080,20080.17766829999,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_senza_2020_2021_cintura,+3.037,3036.687257199998,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_senza_2020_2021_resto_cm,+5.038,5037.774996300001,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+vol_adulti_25_44_2019_2024_senza_2020_2021_anni_non_interpretabili,2,2.0,data/clean/approfondimenti_volumi.csv,src/07_approfondimenti.py,
+mortalita_torino_pct,"+3,5",3.519602854645963,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"(morti attesi - osservati) / osservati, 2008-2018"
+mortalita_cintura_pct,"−0,3",-0.33665252233276227,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"(morti attesi - osservati) / osservati, 2008-2018"
+mortalita_resto_cm_pct,"−6,6",-6.6299510929606615,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"(morti attesi - osservati) / osservati, 2008-2018"
+aggiustamento_torino_2019_pct,−78,-78.00316957210777,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_torino_2020_pct,+521,520.8955223880597,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_torino_2021_pct,+170,170.40054310930074,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_torino_2022_pct,+364,363.8663967611336,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_torino_2023_pct,−7,-7.342831523363555,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_torino_2024_pct,+3,3.2,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2019_pct,−58,-57.714958775029444,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2020_pct,−151,-151.03030303030303,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2021_pct,+28,27.800407331975556,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2022_pct,−25,-24.9757045675413,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2023_pct,−10,-9.750566893424036,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_cintura_2024_pct,−19,-18.58506457046603,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2019_pct,−40,-39.60474308300395,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2020_pct,−119,-118.72909698996656,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2021_pct,+29,29.13716233936533,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2022_pct,−10,-10.195113376691861,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2023_pct,−13,-12.559684450903053,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+aggiustamento_resto_cm_2024_pct,−9,-8.698260347930415,data/clean/approfondimenti_correzioni.csv,src/07_approfondimenti.py,"aggiustamento / saldo registrato, %"
+profilo_torino_2012_2018_0-4,"−14,3",-14.302895985996969,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2012_2018_30-34,"+9,6",9.561278207787641,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2012_2018_35-39,"−5,8",-5.8343496004060125,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2012_2018_0-4,"+4,4",4.416385825165003,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2012_2018_30-34,"+50,9",50.91873080097983,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2012_2018_35-39,"+23,1",23.05938860473949,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2012_2018_0-4,"+7,9",7.881507387673044,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2012_2018_30-34,"+8,3",8.260102612594057,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2012_2018_35-39,"+5,8",5.780478308327555,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2012_2018_0-4,"+4,0",4.049017820942896,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2012_2018_30-34,"+2,1",2.1193726077247503,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2012_2018_35-39,"+3,0",2.9688472185358505,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_0-4,"−2,6",-2.5994708041552497,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_30-34,"+22,7",22.741805484854986,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_35-39,"+3,7",3.7165266881387047,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_0-4,"−11,2",-11.237346744402908,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_30-34,"+24,7",24.72548798301564,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_35-39,"−0,2",-0.21548046444316393,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_0-4,"+10,2",10.171487845381188,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_30-34,"+8,3",8.327429534711204,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_35-39,"+5,6",5.5863283912333985,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_0-4,"+15,1",15.08474988713318,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_30-34,"+7,3",7.31365112764933,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_35-39,"+10,0",9.975617893788332,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_senza_2020_2021_0-4,"−3,3",-3.2760442687090507,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_senza_2020_2021_30-34,"+29,6",29.596228882641263,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_senza_2020_2021_35-39,"+6,4",6.432300844194729,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_senza_2020_2021_0-4,"−8,5",-8.502524301300546,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_senza_2020_2021_30-34,"+36,1",36.08938912654653,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_senza_2020_2021_35-39,"+10,2",10.22410514515566,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_senza_2020_2021_0-4,"+9,6",9.620024377982935,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_senza_2020_2021_30-34,"+10,4",10.41890966516286,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_senza_2020_2021_35-39,"+6,3",6.286685948309012,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_senza_2020_2021_0-4,"+14,3",14.339883779847145,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_senza_2020_2021_30-34,"+10,5",10.541878294148626,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_senza_2020_2021_35-39,"+12,2",12.201128760383495,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2012_2018_30-39,"+1,3",1.3253483625454674,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_30-39,"+13,2",13.1983973404028,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_torino_2019_2024_senza_2020_2021_30-39,"+18,0",18.019523746002434,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2012_2018_30-39,"+36,1",36.0837100941535,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_30-39,"+12,1",12.098987891839155,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_milano_2019_2024_senza_2020_2021_30-39,"+23,0",23.034195656854152,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2012_2018_30-39,"+6,9",6.890763208869443,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_30-39,"+6,9",6.893740462474773,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_cintura_2019_2024_senza_2020_2021_30-39,"+8,3",8.264149371790328,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2012_2018_30-39,"+2,6",2.587576909857412,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_30-39,"+8,7",8.694079603774878,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+profilo_resto_cm_2019_2024_senza_2020_2021_30-39,"+11,4",11.399704590237624,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+mappa_001008_2008-2017,"1,01",1.0148305084745763,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Alpignano
+mappa_001024_2008-2017,"1,06",1.0582079790712884,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Beinasco
+mappa_001038_2008-2017,"1,02",1.0245535714285714,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Bruino
+mappa_001045_2008-2017,"1,05",1.0505415162454874,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Buttigliera Alta
+mappa_001051_2008-2017,"1,03",1.032967032967033,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Candiolo
+mappa_001058_2008-2017,"1,04",1.0390355912743972,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Carignano
+mappa_001065_2008-2017,"1,10",1.0952380952380953,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Castagnole Piemonte
+mappa_001090_2008-2017,"0,99",0.9948832035595105,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Collegno
+mappa_001099_2008-2017,"1,07",1.0663329161451816,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Druento
+mappa_001120_2008-2017,"1,04",1.0375571521881124,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Grugliasco
+mappa_001127_2008-2017,"1,03",1.0349726775956285,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,La Loggia
+mappa_001156_2008-2017,"1,03",1.0254237288135593,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Moncalieri
+mappa_001164_2008-2017,"0,97",0.9726618705035971,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Nichelino
+mappa_001168_2008-2017,"1,02",1.019099590723056,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,
+mappa_001171_2008-2017,"1,04",1.035902345619914,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Orbassano
+mappa_001178_2008-2017,"1,07",1.0654761904761905,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Pancalieri
+mappa_001189_2008-2017,"1,12",1.1236631016042782,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Pianezza
+mappa_001193_2008-2017,"1,00",0.997229916897507,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Piobesi Torinese
+mappa_001194_2008-2017,"1,03",1.0282515991471215,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Piossasco
+mappa_001211_2008-2017,"1,07",1.0706521739130435,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Reano
+mappa_001214_2008-2017,"1,07",1.0678685047720042,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rivalta di Torino
+mappa_001219_2008-2017,"1,03",1.030238726790451,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rivoli
+mappa_001228_2008-2017,"1,09",1.0916179337231968,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rosta
+mappa_001236_2008-2017,"1,08",1.0761750405186385,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Benigno Canavese
+mappa_001241_2008-2017,"1,17",1.1672473867595818,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Sangano
+mappa_001243_2008-2017,"1,08",1.080906148867314,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Gillio
+mappa_001249_2008-2017,"1,07",1.0738671632526382,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Mauro Torinese
+mappa_001272_2008-2017,"0,95",0.9495492237348557,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Torino
+mappa_001276_2008-2017,"0,98",0.9776119402985075,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Trana
+mappa_001280_2008-2017,"1,01",1.011,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Trofarello
+mappa_001292_2008-2017,"1,05",1.0498245614035089,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Venaria Reale
+mappa_001302_2008-2017,"1,16",1.158878504672897,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Villarbasse
+mappa_001309_2008-2017,"1,10",1.100234925606891,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Vinovo
+mappa_001310_2008-2017,"0,93",0.9279279279279279,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Virle Piemonte
+mappa_001314_2008-2017,"1,02",1.0197109067017083,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Volpiano
+mappa_001315_2008-2017,"0,99",0.985985985985986,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Volvera
+mappa_aggr_mappano_2008-2017,"1,04",1.0359871553537814,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Mappano + 4 comuni d'origine
+mappa_001008_2019-2023,"1,01",1.0132325141776937,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Alpignano
+mappa_001024_2019-2023,"1,01",1.0109717868338557,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Beinasco
+mappa_001038_2019-2023,"1,00",1.0,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Bruino
+mappa_001045_2019-2023,"1,05",1.053030303030303,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Buttigliera Alta
+mappa_001051_2019-2023,"1,05",1.050420168067227,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Candiolo
+mappa_001058_2019-2023,"1,07",1.075,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Carignano
+mappa_001065_2019-2023,"1,03",1.032967032967033,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Castagnole Piemonte
+mappa_001090_2019-2023,"0,97",0.9671361502347418,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Collegno
+mappa_001099_2019-2023,"1,09",1.0879120879120878,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Druento
+mappa_001120_2019-2023,"1,04",1.0411764705882354,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Grugliasco
+mappa_001127_2019-2023,"0,97",0.9745958429561201,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,La Loggia
+mappa_001156_2019-2023,"1,01",1.0088809946714032,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Moncalieri
+mappa_001164_2019-2023,"1,03",1.0275590551181102,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Nichelino
+mappa_001168_2019-2023,"1,01",1.0128205128205128,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,
+mappa_001171_2019-2023,"0,99",0.9885297184567258,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Orbassano
+mappa_001178_2019-2023,"0,95",0.9506172839506173,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Pancalieri
+mappa_001189_2019-2023,"1,10",1.104874446085672,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Pianezza
+mappa_001193_2019-2023,"0,94",0.9388888888888889,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Piobesi Torinese
+mappa_001194_2019-2023,"1,03",1.0323886639676114,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Piossasco
+mappa_001211_2019-2023,"1,00",1.0,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Reano
+mappa_001214_2019-2023,"1,10",1.104679802955665,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rivalta di Torino
+mappa_001219_2019-2023,"1,04",1.038340666247643,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rivoli
+mappa_001228_2019-2023,"1,12",1.1243523316062176,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Rosta
+mappa_001236_2019-2023,"1,10",1.1020408163265305,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Benigno Canavese
+mappa_001241_2019-2023,"1,14",1.1384615384615384,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Sangano
+mappa_001243_2019-2023,"1,15",1.1526717557251909,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Gillio
+mappa_001249_2019-2023,"1,08",1.0779896013864818,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,San Mauro Torinese
+mappa_001272_2019-2023,"1,00",0.9971801861077169,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Torino
+mappa_001276_2019-2023,"1,06",1.0601503759398496,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Trana
+mappa_001280_2019-2023,"1,09",1.0916666666666666,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Trofarello
+mappa_001292_2019-2023,"1,02",1.0225428313796212,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Venaria Reale
+mappa_001302_2019-2023,"1,13",1.128,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Villarbasse
+mappa_001309_2019-2023,"1,11",1.1053391053391053,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Vinovo
+mappa_001310_2019-2023,"1,04",1.0425531914893618,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Virle Piemonte
+mappa_001314_2019-2023,"1,05",1.0535433070866143,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Volpiano
+mappa_001315_2019-2023,"1,04",1.0363128491620113,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Volvera
+mappa_aggr_mappano_2019-2023,"1,02",1.0151120375195415,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Mappano + 4 comuni d'origine
+mappa_unita_sopra_1_2008-2017,30,30.0,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,unità della cintura con RC > 1 (su 36)
+mappa_unita_sopra_1_2019-2023,29,29.0,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,unità della cintura con RC > 1 (su 36)

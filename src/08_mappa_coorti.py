@@ -57,6 +57,9 @@ def main():
     unita = dict(zip(perim.cod_istat, perim.unita_analisi))
 
     print("[geometrie]")
+    if not ZIP.exists():
+        sys.exit(f"STOP: manca {ZIP.relative_to(ROOT)}. Scaricalo da https://www.istat.it/storage/"
+                 f"cartografia/confini_amministrativi/generalizzati/2025/{ZIP.name}")
     g = gpd.read_file(f"zip://{ZIP}!{LAYER}")
     g = g[g.COD_PROV == 1].copy()
     g["cod"] = g.PRO_COM_T
