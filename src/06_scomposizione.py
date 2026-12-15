@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLEAN = ROOT / "data/clean"
 FIG = ROOT / "figures"
 
-TERRITORI = {"001272": "Torino", "cintura": "Cintura", "015146": "Milano",
+TERRITORI = {"001272": "Torino", "cintura": "Cintura", "resto_cm": "Resto CM", "015146": "Milano",
              "nord_ovest": "Nord-ovest", "italia": "Italia"}
 CONFRONTI = ["italia", "nord_ovest", "015146"]
 ANNI_SERIE = range(2002, 2026)
@@ -214,8 +214,8 @@ def main():
 
     print("\n[controlli sulle componenti]")
     tot = comp[comp.cittadinanza == "totale"]
-    check(tot[["C", "B", "W", "f", "R"]].notna().all().all() and len(tot) == 5 * len(ANNI_SCOMP),
-          f"componenti complete: 5 territori x {len(ANNI_SCOMP)} anni")
+    check(tot[["C", "B", "W", "f", "R"]].notna().all().all() and len(tot) == len(TERRITORI) * len(ANNI_SCOMP),
+          f"componenti complete: {len(TERRITORI)} territori x {len(ANNI_SCOMP)} anni")
     check(np.allclose(tot.C, FINESTRA * tot.W * tot.f * tot.R), "identità C = 6·W·f·R")
     am = area_map(comuni)
     c_pop = (pop.assign(t=pop.territorio.map(lambda t: am.get(t, t)))

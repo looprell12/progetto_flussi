@@ -23,7 +23,7 @@ Scelte (docs/decisioni.md, 2026-12-15):
   - saldo per età solo sul totale delle cittadinanze; rapporti tra coorti anche per italiani e
     stranieri, accanto al tasso di acquisizione della cittadinanza.
 Territori: unità di analisi (aggr_mappano = Mappano + Borgaro, Caselle, Leini, Settimo), più gli
-aggregati cintura, nord_ovest e italia. Torino e Milano sono le unità 001272 e 015146.
+aggregati cintura, resto_cm (resto della Città metropolitana), nord_ovest e italia. Torino e Milano sono le unità 001272 e 015146.
 
 Uso: .venv\\Scripts\\python.exe src/04_coorti_saldo_eta.py
 """
@@ -230,10 +230,11 @@ def main():
     agg_u = tabella_aggiustamento(bil, unita, cintura, "unita")
     print(f"\n[aggiustamento / saldo migratorio registrato, 2019-2024: casi oltre il "
           f"{SOGLIA_AGGIUSTAMENTO:.0%} in valore assoluto, per comune]")
-    nomi = dict(zip(comuni.cod_istat, comuni.comune)) | {"nord_ovest": "Nord-ovest", "italia": "Italia"}
+    nomi = dict(zip(comuni.cod_istat, comuni.comune)) | {"nord_ovest": "Nord-ovest", "italia": "Italia",
+                                                         "resto_cm": "Resto Città metropolitana"}
     agg_c["oltre_soglia"] = agg_c.rapporto_aggiustamento.abs() > SOGLIA_AGGIUSTAMENTO
     agg_u["oltre_soglia"] = agg_u.rapporto_aggiustamento.abs() > SOGLIA_AGGIUSTAMENTO
-    com = agg_c[~agg_c.territorio.isin(["nord_ovest", "italia"])]
+    com = agg_c[~agg_c.territorio.isin(["nord_ovest", "italia", "resto_cm"])]
     nulli = com[com.rapporto_aggiustamento.isna()]
     print(f"       comuni: {com.oltre_soglia.sum()} casi su {com.rapporto_aggiustamento.notna().sum()} "
           f"(comune x anno), elenco completo in data/clean/aggiustamento.csv (oltre_soglia)")

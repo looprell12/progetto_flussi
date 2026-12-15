@@ -27,6 +27,7 @@ Ogni ipotesi può risultare falsa. Un risultato negativo è un risultato valido.
 - **Territori:**
   - Torino, codice ISTAT 001272
   - Cintura: comuni delle zone omogenee 2, 3 e 4 della Città metropolitana di Torino (40 comuni)
+  - Resto della Città metropolitana (`resto_cm`): tutti i comuni con codice 001xxx tranne Torino e i 40 della cintura (271 comuni), per i volumi e i profili per età
   - Milano, codice ISTAT 015146
   - Aree di confronto: Nord-ovest e Italia
 - **Cittadinanza:** italiani e stranieri separati nella parte descrittiva.
@@ -101,6 +102,6 @@ figures/       figure finali del README
 
 Aggiorna questa sezione a fine sessione: ultimo passo completato, prossimo passo, problemi aperti.
 
-- Ultimo passo completato: passo 6, scomposizione dei bambini di 0-5 anni C = 6·W·f·R e scarto di Torino rispetto a Italia, Nord-ovest e Milano (src/06_scomposizione.py -> componenti_bambini.csv, scarto_torino.csv, h1_volumi.csv, figures/bambini_0_5.png). Passi 1-5 completati in precedenza. Nessun commit ancora.
-- Prossimo passo: da decidere con l'utente. Lo scarto di Torino rispetto all'Italia nel 2008-2025 è quasi nullo (scarto_torino.csv), quindi la regola di arresto va applicata ai confronti con Nord-ovest e Milano, oppure va riformulata la domanda
-- Problemi aperti: data di costituzione di Mappano (ISTAT 18/04/2017, indicazioni di progetto 21/02/2017); file ISTAT delle variazioni aggiornato solo fino al 2024; dimensione in git dei file di data/clean (popolazione.csv 16,6 MB, saldo_eta.csv 18,7 MB); discontinuità dei flussi tra RBD e P2/P3 (aggiustamento); quote dello scarto non leggibili quando lo scarto è quasi nullo
+- Ultimo passo completato: passo 7, approfondimenti prima del README (src/07_approfondimenti.py -> data/clean/approfondimenti_*.csv): scarto Torino - Italia per periodi, volumi con resto_cm, verifica della mortalità stimata e aggiustamento, ricambio generazionale delle donne 15-49 per Torino e Milano, segni dei profili per H1. resto_cm aggiunto ai passi 2-6. Commit 90a2d31 contiene i passi 1-6; il passo 7 e le modifiche per resto_cm non sono ancora committati.
+- Prossimo passo: commit del passo 7, poi README (2-4 pagine) con domanda, risultati e limiti dichiarati; poi le figure mancanti (mappa dei rapporti tra coorti).
+- Problemi aperti: data di costituzione di Mappano (ISTAT 18/04/2017, indicazioni di progetto 21/02/2017); file ISTAT delle variazioni aggiornato solo fino al 2024; dimensione in git dei file di data/clean (popolazione.csv, saldo_eta.csv); correzioni statistiche non separabili nel 2002-2018 e aggiustamento sopra il 25% per Torino nel 2019-2022; mortalità stimata sottostimata del 6,6% per resto_cm; altri motivi non disponibili nel bilancio ricostruito

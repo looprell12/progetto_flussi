@@ -1,4 +1,5 @@
-"""PASSO 5: profili empirici dei tassi di saldo migratorio per età (Torino, cintura, Milano)
+"""PASSO 5: profili empirici dei tassi di saldo migratorio per età (Torino, cintura, resto della
+Città metropolitana, Milano)
 
 Input:  data/clean/saldo_eta.csv (passo 4, rapporti di sopravvivenza), data/clean/bilancio.csv,
         data/ref/comuni.csv
@@ -31,7 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CLEAN = ROOT / "data/clean"
 FIG = ROOT / "figures"
 
-TERRITORI = {"001272": "Torino", "cintura": "Cintura (40 comuni)", "015146": "Milano"}
+TERRITORI = {"001272": "Torino", "cintura": "Cintura (40 comuni)",
+             "resto_cm": "Resto Città metropolitana (271 comuni)", "015146": "Milano"}
 PERIODI = {"2012-2018": range(2012, 2019),
            "2019-2024": range(2019, 2025),
            "2019-2024 senza 2020-2021": [a for a in range(2019, 2025) if a not in (2020, 2021)]}
@@ -95,7 +97,7 @@ def main():
               f"{p}: somma dei saldi nei profili = somma in saldo_eta.csv (età 0-{ETA_MOSTRATA})")
         check((prof.loc[prof.periodo == p, "anni"] == len(anni)).all(),
               f"{p}: {len(anni)} anni di flusso in ogni territorio e classe")
-    check(len(prof) == len(TERRITORI) * len(PERIODI) * 13, f"{len(prof)} righe = 3 territori x "
+    check(len(prof) == len(TERRITORI) * len(PERIODI) * 13, f"{len(prof)} righe = {len(TERRITORI)} territori x "
           f"{len(PERIODI)} periodi x 13 classi")
 
     print("\n[tassi di saldo per 1.000, media annua]")
@@ -124,7 +126,7 @@ def figura(prof):
     FIG.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": TEXT,
                          "axes.labelcolor": TEXT2, "xtick.color": TEXT2, "ytick.color": TEXT2})
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.6), sharey=True, facecolor=SURFACE)
+    fig, axes = plt.subplots(1, len(TERRITORI), figsize=(15, 4.8), sharey=True, facecolor=SURFACE)
     classi = sorted(prof.classe_eta.unique())
     x = np.arange(len(classi))
     for ax, (terr, nome) in zip(axes, TERRITORI.items()):
@@ -137,7 +139,7 @@ def figura(prof):
             ax.plot(x, d.tasso_per_1000, color=SERIE[p], ls=TRATTO[p], lw=2, zorder=3,
                     marker="o" if "senza" not in p else None, ms=4.5,
                     markeredgecolor=SURFACE, markeredgewidth=1, label=p)
-        ax.set_title(nome, loc="left", fontsize=11, color=TEXT, fontweight="bold")
+        ax.set_title(nome, loc="left", fontsize=10.5, color=TEXT, fontweight="bold")
         ax.set_xticks(x)
         ax.set_xticklabels([f"{c}-{c + 4}" for c in classi], rotation=90)
         ax.set_xlim(x[0] - 0.5, x[-1] + 0.5)

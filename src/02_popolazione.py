@@ -91,12 +91,29 @@ def parse_ric(testo, codici=None):
                                         "popolazione"])
 
 
+K_RIC = ["anno", "cittadinanza", "sesso", "eta"]
+
+
+def resto_cm(df, codici, col_cod, chiavi, valori):
+    """Area 'resto_cm': comuni della provincia 001 (Città metropolitana di Torino) esclusi i
+    comuni selezionati. Dal 2002 nessun comune è entrato o uscito dalla provincia."""
+    r = df[df[col_cod].str.fullmatch(r"001\d{3}") & ~df[col_cod].isin(codici)]
+    return r.groupby(chiavi, as_index=False)[valori].sum().assign(**{col_cod: "resto_cm"})
+
+
 def leggi_ric(codici):
     z = zipfile.ZipFile(RAW / RIC_COMUNI)
     parti = []
     for prov in ["Torino", "Milano"]:
         testo = z.read(f"PopolazioneEta-Territorio-ComuniProvincia_{prov}.csv").decode("latin1")
-        parti.append(parse_ric(testo, codici))
+        if prov == "Torino":
+            tutti = parse_ric(testo)
+            # la riga ';Totale;' del file provinciale è il totale della provincia
+            prov_tot = tutti[tutti.territorio == "italia"].assign(territorio="provincia_001")
+            parti += [tutti[tutti.territorio.isin(codici)],
+                      resto_cm(tutti, codici, "territorio", K_RIC, "popolazione"), prov_tot]
+        else:
+            parti.append(parse_ric(testo, codici))
     com = pd.concat(parti)
     zr = zipfile.ZipFile(RAW / RIC_RIPART)
     rip = parse_ric(zr.read(zr.namelist()[0]).decode("latin1"))
@@ -132,7 +149,10 @@ def leggi_posas_strasa(codici):
             stra, t2 = leggi_istat_annuale(f"STRASA_{a}_it_{liv}.zip", "Maschi", "Femmine")
             titoli[(a, "POSAS")], titoli[(a, "STRASA")] = t1, t2
             if liv == "Comuni":
-                tot, stra = tot[tot.cod.isin(codici)], stra[stra.cod.isin(codici)]
+                tot = pd.concat([tot[tot.cod.isin(codici)],
+                                 resto_cm(tot, codici, "cod", ["eta"], ["M", "F"])])
+                stra = pd.concat([stra[stra.cod.isin(codici)],
+                                  resto_cm(stra, codici, "cod", ["eta"], ["M", "F"])])
             else:
                 # Italia = somma delle cinque ripartizioni (i file non hanno la riga Italia)
                 def con_italia(d):
@@ -220,6 +240,12 @@ def main():
     s = rr[rr.territorio != "italia"].groupby(["anno", "eta"]).popolazione.sum()
     i = rr[rr.territorio == "italia"].set_index(["anno", "eta"]).popolazione
     check(s.equals(i.loc[s.index]), "RIC: Italia = somma delle 5 ripartizioni, ogni anno ed età")
+    prov = ric_all[ric_all.territorio == "provincia_001"].set_index(K_RIC).popolazione
+    to = ric_all[ric_all.territorio.str.fullmatch(r"001\d{3}") | (ric_all.territorio == "resto_cm")]
+    to = to.groupby(K_RIC).popolazione.sum()
+    check(to.reindex(prov.index).equals(prov),
+          "RIC: resto_cm + Torino + 40 comuni = totale della provincia 001, in ogni cella")
+    ric_all = ric_all[ric_all.territorio != "provincia_001"]
     mp = ric_com[(ric_com.territorio == "001316") & (ric_com.sesso == "T")
                  & (ric_com.cittadinanza == "totale")].groupby("anno").popolazione.sum()
     print(f"       Mappano in RIC: zero fino al {mp[mp == 0].index.max()}, "
@@ -238,6 +264,11 @@ def main():
 
     ric = ric_all[(ric_all.sesso != "T") & (ric_all.cittadinanza != "totale")]
     confronto_2019(ric, pos, comuni)
+    k = ["territorio", "sesso", "eta", "cittadinanza"]
+    r19 = ric[(ric.anno == 2019) & (ric.territorio == "resto_cm")].set_index(k).popolazione
+    p19 = pos[(pos.anno == 2019) & (pos.territorio == "resto_cm")].set_index(k).popolazione
+    check(r19.sort_index().equals(p19.sort_index()),
+          f"resto_cm: RIC 2019 = POSAS/STRASA 2019 in tutte le {len(r19)} celle")
 
     if FONTE_2019 is None:
         sys.exit("\nSTOP: scegliere la fonte del 2019 (FONTE_2019 = 'ric' o 'posas_strasa'). "
@@ -254,7 +285,7 @@ def main():
     out = out[["anno", "territorio", "sesso", "eta", "cittadinanza", "popolazione", "fonte"]]
 
     print("\n[controlli sull'output]")
-    terr = sorted(codici) + ["nord_ovest", "italia"]
+    terr = sorted(codici) + ["resto_cm", "nord_ovest", "italia"]
     attese = len(terr) * len(range(2002, 2027)) * 2 * (ETA_MAX + 1) * 2
     check(len(out) == attese and not out.duplicated(["anno", "territorio", "sesso", "eta",
                                                        "cittadinanza"]).any(),

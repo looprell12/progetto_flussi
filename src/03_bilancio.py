@@ -124,9 +124,12 @@ def leggi_rbd(codici):
         # codice comune vuoto: per Nord-ovest e Italia si sommano solo i comuni
         df = df[df["Codice comune"].str.fullmatch(r"\d{6}")]
         com = df[df["Codice comune"].isin(codici)].rename(columns={"Codice comune": "territorio"})
+        # resto della Città metropolitana: provincia 001 senza i comuni selezionati
+        rc = df[df["Codice comune"].str.startswith("001") & ~df["Codice comune"].isin(codici)]
+        rc = rc.groupby(k, as_index=False)[list(VOCI_RBD)].sum()
         no = df[df["Codice ripartizione"] == "1"].groupby(k, as_index=False)[list(VOCI_RBD)].sum()
         it = df.groupby(k, as_index=False)[list(VOCI_RBD)].sum()
-        d = pd.concat([com[["territorio"] + k + list(VOCI_RBD)],
+        d = pd.concat([com[["territorio"] + k + list(VOCI_RBD)], rc.assign(territorio="resto_cm"),
                        no.assign(territorio="nord_ovest"), it.assign(territorio="italia")])
         parti.append(d.assign(anno=a))
     w = pd.concat(parti).rename(columns=VOCI_RBD)
@@ -161,8 +164,11 @@ def leggi_p2_p3(codici):
     for a in ANNI_P:
         pezzi = {}
         for pre in ["P2", "P3"]:
-            com = leggi_p(f"{pre}_{a}_it_Comuni.zip")
-            com = com[com.cod.isin(codici)].rename(columns={"cod": "territorio"})
+            tutti = leggi_p(f"{pre}_{a}_it_Comuni.zip")
+            com = tutti[tutti.cod.isin(codici)].rename(columns={"cod": "territorio"})
+            rc = tutti[tutti.cod.str.startswith("001") & ~tutti.cod.isin(codici)]
+            rc = rc.groupby(["sesso", "voce"], as_index=False).valore.sum().assign(territorio="resto_cm")
+            com = pd.concat([com, rc])
             rip = leggi_p(f"{pre}_{a}_it_Ripartizioni.zip")
             rip = rip[rip.nome.isin(RIPARTIZIONI_5)]
             k = ["sesso", "voce"]
@@ -297,8 +303,8 @@ def main():
     print(righe.to_string())
     check(not bil.duplicated(["anno", "territorio", "sesso", "cittadinanza", "voce"]).any(),
           "nessuna riga duplicata")
-    check(bil.groupby("anno").territorio.nunique().eq(len(codici) + 2).all(),
-          f"{len(codici) + 2} territori in ogni anno")
+    check(bil.groupby("anno").territorio.nunique().eq(len(codici) + 3).all(),
+          f"{len(codici) + 3} territori in ogni anno (42 comuni, resto_cm, nord_ovest, italia)")
 
     if not ok:
         sys.exit("\nSTOP: almeno un controllo non è passato, data/clean/bilancio.csv non scritto.")
