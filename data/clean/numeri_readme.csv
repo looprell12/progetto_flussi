@@ -14,6 +14,17 @@ var_pct_C_nord_ovest_2008_2025,"−26,0",-26.00386353180577,data/clean/component
 C_cintura_2008,35.151,35151.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
 C_cintura_2025,24.224,24224.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
 var_pct_C_cintura_2008_2025,"−31,1",-31.08588660351057,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+C_resto_cm_2008,39.447,39447.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+C_resto_cm_2025,26.751,26751.0,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
+var_pct_C_resto_cm_2008_2025,"−32,2",-32.18495703095292,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025"
+dlnC_cintura_2008-2025_scarto_totale,"−37,2",-37.230919009908995,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_cintura_2008-2025_W,"−17,5",-17.529472155775977,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_cintura_2008-2025_f,"−20,2",-20.22659028526215,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_cintura_2008-2025_R,"+0,5",0.5251434311291288,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_resto_cm_2008-2025_scarto_totale,"−38,8",-38.83861429520394,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_resto_cm_2008-2025_W,"−15,8",-15.78572310814269,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_resto_cm_2008-2025_f,"−23,7",-23.695275090932814,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
+dlnC_resto_cm_2008-2025_R,"+0,6",0.6423839038715369,data/clean/componenti_bambini.csv,src/06_scomposizione.py,"variazione 1/1/2008 -> 1/1/2025, punti log x 100"
 R_torino_min,"0,936",0.9364807386054388,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
 R_torino_max,"0,979",0.9792411246128186,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
 R_cintura_min,"1,024",1.0239875279027744,data/clean/componenti_bambini.csv,src/06_scomposizione.py,
@@ -152,14 +163,56 @@ scarto_italia_periodo_2019-2020_scarto_totale,"+0,5",0.5384884230094755,data/cle
 scarto_italia_periodo_2019-2020_W,"−0,4",-0.39227791455562766,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
 scarto_italia_periodo_2019-2020_f,"+0,2",0.1504595986936863,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
 scarto_italia_periodo_2019-2020_R,"+0,8",0.7803067388716265,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2018_scarto_totale,"−0,1",-0.09010936398521352,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2018_W,"−2,5",-2.5490450856231917,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2018_f,"+1,3",1.3127360224165052,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2018_R,"+1,1",1.146199699221629,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2018-2019_scarto_totale,"+1,2",1.1554548556432565,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2018-2019_W,"+0,1",0.07622131443429936,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2018-2019_f,"+0,4",0.3940698586752056,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2018-2019_R,"+0,7",0.6851636825339729,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2025_scarto_totale,"−5,9",-5.927199316623444,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2025_W,"−0,1",-0.09957594471057263,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2025_f,"−2,5",-2.47270951579317,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2025_R,"−3,4",-3.354913856120066,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2025_scarto_totale,"−4,9",-4.861853824965401,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2025_W,"−2,6",-2.572399715899465,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2025_f,"−0,8",-0.7659036347014592,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2008-2025_R,"−1,5",-1.523550474364465,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2020_scarto_totale,"−2,3",-2.3254007866942317,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2020_W,"+0,4",0.3728665676474563,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2020_f,"−1,3",-1.3448889620787163,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+cintura_torino_2019-2020_R,"−1,4",-1.353378392263294,data/clean/approfondimenti_scarto_periodi.csv,src/07_approfondimenti.py,punti log x 100
+annuale_scarto_totale_media_2009_2018,"+0,19",0.18863212655816142,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_scarto_totale_dev_std_2009_2018,"0,60",0.6020446374952462,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_scarto_totale_2018_2019,"−1,67",-1.6689513449470894,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_scarto_totale_rango_2018_2019,1,1.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,1 = variazione annuale più negativa del 2009-2025
+annuale_scarto_totale_anni_serie,17,17.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_W_media_2009_2018,"−0,02",-0.02293794871045307,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_W_dev_std_2009_2018,"0,09",0.08573944580281281,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_W_2018_2019,"−0,13",-0.1316057219376887,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_W_rango_2018_2019,3,3.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,1 = variazione annuale più negativa del 2009-2025
+annuale_W_anni_serie,17,17.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_f_media_2009_2018,"+0,21",0.2090161548140257,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_f_dev_std_2009_2018,"0,58",0.5787593380781025,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_f_2018_2019,"−0,83",-0.8274181610780307,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_f_rango_2018_2019,3,3.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,1 = variazione annuale più negativa del 2009-2025
+annuale_f_anni_serie,17,17.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_R_media_2009_2018,"0,00",0.002553920454585373,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_R_dev_std_2009_2018,"0,43",0.4332213936911659,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_R_2018_2019,"−0,71",-0.7099274619314063,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
+annuale_R_rango_2018_2019,2,2.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,1 = variazione annuale più negativa del 2009-2025
+annuale_R_anni_serie,17,17.0,data/clean/approfondimenti_scarto_annuale_sintesi.csv,src/07_approfondimenti.py,
 W_torino_delta_ln_W,"−15,0",-14.957072439876379,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
 W_torino_ricambio_generazionale_log,"−32,6",-32.611691001200874,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
 W_torino_saldo_migratorio_log,"+17,7",17.65461856132451,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_torino_quota_saldo_anni_aggiustamento_pct,15,14.715523517350285,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,% del saldo delle donne 15-49 che cade negli anni 2019-2024
 W_torino_2008,195.944,195943.83333333334,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
 W_torino_2025,168.723,168722.83333333334,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
 W_milano_delta_ln_W,"+3,5",3.491853199100134,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
 W_milano_ricambio_generazionale_log,"−31,7",-31.666336932027804,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
 W_milano_saldo_migratorio_log,"+35,2",35.15819013112793,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
+W_milano_quota_saldo_anni_aggiustamento_pct,9,9.430200315438999,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,% del saldo delle donne 15-49 che cade negli anni 2019-2024
 W_milano_2008,281.114,281114.5,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
 W_milano_2025,291.104,291104.0,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,
 W_torino_meno_milano_delta_ln_W,"−18,4",-18.44892563897651,data/clean/approfondimenti_w_torino_milano.csv,src/07_approfondimenti.py,punti log x 100
@@ -267,6 +320,54 @@ profilo_cintura_2019_2024_senza_2020_2021_30-39,"+8,3",8.264149371790328,data/cl
 profilo_resto_cm_2012_2018_30-39,"+2,6",2.587576909857412,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
 profilo_resto_cm_2019_2024_30-39,"+8,7",8.694079603774878,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
 profilo_resto_cm_2019_2024_senza_2020_2021_30-39,"+11,4",11.399704590237624,data/clean/approfondimenti_h1_profili.csv,src/07_approfondimenti.py,per 1.000
+vol_eta_torino_2012_2018_0-14,−6.854,-6854.336729299998,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_0-14,−317,-317.1382703999989,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_senza_2020_2021_0-14,−733,-733.2428844999995,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2012_2018_0-14,+10.291,10291.439245399997,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_0-14,−7.288,-7287.756949700005,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_senza_2020_2021_0-14,−2.602,-2601.8091563000025,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2012_2018_0-14,+2.211,2210.8060628000053,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_0-14,+2.281,2281.420542799998,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_senza_2020_2021_0-14,+1.372,1371.7506395999987,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2012_2018_0-14,+735,735.3478393000009,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_0-14,+4.356,4356.167843900001,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_senza_2020_2021_0-14,+2.809,2809.134298000001,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2012_2018_20-34,+19.777,19776.525478599993,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_20-34,+31.122,31122.2022265,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_senza_2020_2021_20-34,+25.776,25775.8810528,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2012_2018_20-34,+84.441,84441.0582214,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_20-34,+57.170,57170.0468464,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_senza_2020_2021_20-34,+49.967,49966.590410100005,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2012_2018_20-34,+4.399,4398.829249199999,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_20-34,+2.599,2599.1301310000026,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_senza_2020_2021_20-34,+2.478,2477.8612820000003,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2012_2018_20-34,+3.312,3312.2559395999997,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_20-34,+2.492,2491.762839,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_senza_2020_2021_20-34,+2.766,2766.1782486999996,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2012_2018_35-49,−7.606,-7606.053323299999,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_35-49,+343,342.7738624999938,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_senza_2020_2021_35-49,+902,901.7418999999945,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2012_2018_35-49,+30.168,30168.415349200008,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_35-49,−9.533,-9532.736653799997,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_senza_2020_2021_35-49,+4.089,4088.856920700002,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2012_2018_35-49,+2.539,2539.346393600004,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_35-49,+1.778,1778.2612856000028,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_senza_2020_2021_35-49,+1.248,1247.699097199999,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2012_2018_35-49,+2.376,2376.356499800001,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_35-49,+5.553,5553.410980799998,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_senza_2020_2021_35-49,+4.501,4501.255361999998,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2012_2018_30-44,−1.969,-1968.632821600003,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_30-44,+7.722,7721.657621999996,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_torino_2019_2024_senza_2020_2021_30-44,+7.252,7252.197086199994,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2012_2018_30-44,+53.815,53815.09392600001,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_30-44,+8.937,8936.946314600007,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_milano_2019_2024_senza_2020_2021_30-44,+17.274,17274.082853400003,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2012_2018_30-44,+4.406,4405.669985100005,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_30-44,+3.116,3115.886490900002,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_cintura_2019_2024_senza_2020_2021_30-44,+2.363,2363.428927599999,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2012_2018_30-44,+2.387,2387.066125200001,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_30-44,+5.508,5508.4081,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
+vol_eta_resto_cm_2019_2024_senza_2020_2021_30-44,+4.752,4752.2453627,data/clean/approfondimenti_h1_volumi_eta.csv,src/07_approfondimenti.py,"saldo migratorio, somma degli anni del periodo"
 mappa_001008_2008-2017,"1,01",1.0148305084745763,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Alpignano
 mappa_001024_2008-2017,"1,06",1.0582079790712884,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Beinasco
 mappa_001038_2008-2017,"1,02",1.0245535714285714,data/clean/mappa_coorti.csv,src/08_mappa_coorti.py,Bruino

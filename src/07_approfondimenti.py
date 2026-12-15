@@ -3,13 +3,16 @@
 Input:  data/clean/componenti_bambini.csv, saldo_eta.csv, bilancio.csv, popolazione.csv,
         profili_eta.csv, data/ref/comuni.csv
 Output (data/clean/):
-  approfondimenti_scarto_periodi.csv  1. scarto Torino - Italia: 2008-2018, 2018-2019, 2019-2025
-                                         (e 2019-2020 per confronto)
+  approfondimenti_scarto_periodi.csv  1. scarto Torino - Italia e cintura - Torino: 2008-2018,
+                                         2018-2019, 2019-2025 (e 2019-2020 per confronto)
+  approfondimenti_scarto_annuale.csv  1b. variazioni annuali dello scarto Torino - Italia
+  approfondimenti_scarto_annuale_sintesi.csv  media e dev. std 2009-2018, rango del 2018-2019
   approfondimenti_volumi.csv          2. saldo 0-5 e 25-44 di Torino, cintura e resto_cm, per anno
   approfondimenti_correzioni.csv      3. verifica della mortalità stimata (2008-2018) e
                                          aggiustamento / saldo registrato (2019-2024)
   approfondimenti_w_torino_milano.csv 4. donne 15-49: ricambio generazionale + saldo migratorio
   approfondimenti_h1_profili.csv      5. segno del saldo a 0-4 e 30-39 anni, dai profili del passo 5
+  approfondimenti_h1_volumi_eta.csv   5b. saldo per periodo a 0-14, 20-34, 35-49 (e 30-44) anni
 
 Letture e limiti (docs/decisioni.md, 2026-12-15):
   - le correzioni statistiche ci sono in entrambi i periodi, ma sono visibili solo dal 2019
@@ -63,21 +66,50 @@ def bilancio_aree(bil, comuni):
 
 # ---------- 1. scarto per periodi ----------
 
-def scarto_periodi(comp):
+CONFRONTI_PERIODI = [("001272", "italia", "torino_meno_italia"),
+                     ("cintura", "001272", "cintura_meno_torino")]
+
+
+def log_componenti(comp):
     tot = comp[comp.cittadinanza == "totale"].set_index(["territorio", "anno"])
-    ln = np.log(tot[["C", "W", "f", "R"]])
+    return np.log(tot[["C", "W", "f", "R"]])
+
+
+def scarto_periodi(comp):
+    """Scarto area - riferimento per sottoperiodi, punti log x 100."""
+    ln = log_componenti(comp)
     pezzi = {"2008-2018": (2008, 2018), "2018-2019 (cambio di fonte)": (2018, 2019),
              "2019-2025": (2019, 2025), "2008-2025": (2008, 2025),
              "2019-2020 (confronto)": (2019, 2020)}
     righe = []
-    for nome, (a, b) in pezzi.items():
-        dt = ln.loc["001272"].loc[b] - ln.loc["001272"].loc[a]
-        di = ln.loc["italia"].loc[b] - ln.loc["italia"].loc[a]
-        for c in ["C", "W", "f", "R"]:
-            righe.append({"periodo": nome, "componente": "scarto_totale" if c == "C" else c,
-                          "torino": 100 * dt[c], "italia": 100 * di[c],
-                          "contributo": 100 * (dt[c] - di[c])})
+    for area, rif, nome_conf in CONFRONTI_PERIODI:
+        for nome, (a, b) in pezzi.items():
+            da = ln.loc[area].loc[b] - ln.loc[area].loc[a]
+            dr = ln.loc[rif].loc[b] - ln.loc[rif].loc[a]
+            for c in ["C", "W", "f", "R"]:
+                righe.append({"confronto": nome_conf, "periodo": nome,
+                              "componente": "scarto_totale" if c == "C" else c,
+                              "area": 100 * da[c], "riferimento": 100 * dr[c],
+                              "contributo": 100 * (da[c] - dr[c])})
     return pd.DataFrame(righe)
+
+
+def scarto_annuale(comp):
+    """Variazioni annuali dello scarto Torino - Italia (t-1 -> t), 2009-2025, e sintesi:
+    media e deviazione standard campionaria delle variazioni 2009-2018 (prima del cambio di
+    fonte), valore e rango del passaggio 2018 -> 2019 (1 = il più negativo del 2009-2025)."""
+    ln = log_componenti(comp)
+    d = 100 * (ln.loc["001272"].diff() - ln.loc["italia"].diff())
+    d = d.loc[2009:2025].rename(columns={"C": "scarto_totale"})
+    lungo = d.reset_index().melt(id_vars="anno", var_name="componente", value_name="contributo")
+    base = d.loc[2009:2018]
+    sint = pd.DataFrame({"media_2009_2018": base.mean(), "dev_std_2009_2018": base.std(ddof=1),
+                         "valore_2018_2019": d.loc[2019],
+                         "rango_2018_2019": d.rank().loc[2019].astype(int),
+                         "anni_serie": len(d)})
+    sint["scarti_std_2018_2019"] = (sint.valore_2018_2019 - sint.media_2009_2018) \
+        / sint.dev_std_2009_2018
+    return lungo, sint.rename_axis("componente").reset_index()
 
 
 # ---------- 2. volumi ----------
@@ -141,19 +173,21 @@ def donne_15_49(pop, sal, comp):
         ric_W, mig_W = (peso * ric).sum(), (peso * mig).sum()
         mig_W_agg = (peso * mig)[[y for y in anni if y in ANNI_AGG]].sum()
         mig_W_2021 = (peso * mig)[[2020, 2021]].sum()
+        quota_agg = 100 * mig_W_agg / mig_W
         ctrl.append(np.isclose(ric_W + mig_W, dW))
         dlnW = 100 * np.log(Wt[2025] / Wt[2008])
         righe.append({"territorio": terr, "W_2008": Wt[2008], "W_2025": Wt[2025], "delta_W": dW,
                       "ricambio_generazionale": ric_W, "saldo_migratorio": mig_W,
                       "saldo_migratorio_anni_aggiustamento": mig_W_agg,
                       "saldo_migratorio_2020_2021": mig_W_2021,
+                      "quota_saldo_anni_aggiustamento_pct": quota_agg,
                       "delta_ln_W": dlnW,
                       "ricambio_generazionale_log": dlnW * ric_W / dW,
                       "saldo_migratorio_log": dlnW * mig_W / dW})
     t = pd.DataFrame(righe).set_index("territorio")
     diff = t.loc["001272"] - t.loc["015146"]
     t.loc["torino_meno_milano"] = diff
-    t.loc["torino_meno_milano", ["W_2008", "W_2025"]] = np.nan
+    t.loc["torino_meno_milano", ["W_2008", "W_2025", "quota_saldo_anni_aggiustamento_pct"]] = np.nan
     return t.reset_index(), all(ctrl)
 
 
@@ -169,6 +203,26 @@ def h1_profili(prof):
                      unite[["territorio", "periodo", "classe", "tasso_per_1000"]]])
     out["segno"] = np.sign(out.tasso_per_1000).map({-1: "negativo", 0: "zero", 1: "positivo"})
     return out
+
+
+GRUPPI_ETA = {"0-14": [0, 5, 10], "20-34": [20, 25, 30], "35-49": [35, 40, 45],
+              "30-44": [30, 35, 40]}
+
+
+def h1_volumi_eta(prof):
+    """Saldo migratorio per periodo (somma degli anni) in grandi classi di età, dai profili:
+    bambini 0-14, giovani adulti 20-34, età prevalente dei genitori di bambini 0-14 (35-49).
+    30-44 come classe alternativa per i genitori."""
+    righe = []
+    for g, classi in GRUPPI_ETA.items():
+        d = prof[prof.classe_eta.isin(classi)].groupby(["territorio", "periodo"])[
+            ["saldo", "pop_media"]].sum().reset_index()
+        d["gruppo"] = g
+        d["anni"] = prof.groupby(["territorio", "periodo"]).anni.first().values
+        d["tasso_per_1000"] = 1000 * d.saldo / d.pop_media
+        righe.append(d)
+    return pd.concat(righe)[["territorio", "periodo", "gruppo", "saldo", "pop_media",
+                             "tasso_per_1000", "anni"]]
 
 
 def main():
@@ -194,16 +248,26 @@ def main():
     bw = bilancio_aree(bil, comuni)
 
     # 1
-    print("\n[1. scarto Torino - Italia per periodo, punti log x 100]")
     sp = scarto_periodi(comp)
-    print(sp.pivot(index="periodo", columns="componente", values="contributo")
+    for conf, d in sp.groupby("confronto", sort=False):
+        print(f"\n[1. scarto {conf} per periodo, punti log x 100]")
+        piv = d.pivot(index="periodo", columns="componente", values="contributo")
+        print(piv[["scarto_totale", "W", "f", "R"]].to_string(float_format=lambda x: f"{x:+.2f}"))
+        somma = piv.loc[["2008-2018", "2018-2019 (cambio di fonte)", "2019-2025"]].sum()
+        check(np.allclose(somma, piv.loc["2008-2025"]),
+              f"{conf}: 2008-2018 + 2018-2019 + 2019-2025 = 2008-2025, per ogni componente")
+        check(np.allclose(piv[["W", "f", "R"]].sum(axis=1), piv.scarto_totale),
+              f"{conf}: W + f + R = scarto totale in ogni periodo")
+    sa, ss = scarto_annuale(comp)
+    print("\n[1b. variazioni annuali dello scarto Torino - Italia, punti log x 100]")
+    print(sa.pivot(index="anno", columns="componente", values="contributo")
           [["scarto_totale", "W", "f", "R"]].to_string(float_format=lambda x: f"{x:+.2f}"))
-    piv = sp.pivot(index="periodo", columns="componente", values="contributo")
-    somma = piv.loc[["2008-2018", "2018-2019 (cambio di fonte)", "2019-2025"]].sum()
-    check(np.allclose(somma, piv.loc["2008-2025"]),
-          "2008-2018 + 2018-2019 + 2019-2025 = 2008-2025, per ogni componente")
-    check(np.allclose(piv[["W", "f", "R"]].sum(axis=1), piv.scarto_totale),
-          "W + f + R = scarto totale in ogni periodo")
+    print(ss.to_string(index=False, float_format=lambda x: f"{x:+.2f}"))
+    piv = sp[sp.confronto == "torino_meno_italia"].pivot(index="periodo", columns="componente",
+                                                         values="contributo")
+    check(np.allclose(sa[sa.anno.between(2009, 2025)].groupby("componente").contributo.sum(),
+                      piv.loc["2008-2025"]),
+          "somma delle variazioni annuali 2009-2025 = scarto 2008-2025, per ogni componente")
     r = comp[(comp.cittadinanza == "totale") & comp.territorio.isin(["001272", "italia"])
              & comp.anno.between(2017, 2021)].pivot(index="anno", columns="territorio", values="R")
     print("       R intorno al cambio di fonte:")
@@ -271,8 +335,21 @@ def main():
         print(f"       {p}: Torino negativo insieme a 0-4 e 30-39: {'sì' if to_neg else 'no'}; "
               f"cintura positiva insieme a 0-4 e 30-39: {'sì' if ci_pos else 'no'}")
 
+    print("\n[5b. saldo migratorio per periodo in grandi classi di età (somma degli anni)]")
+    hv = h1_volumi_eta(prof)
+    print(hv.pivot_table(index=["periodo", "gruppo"], columns="territorio", values="saldo")
+          [list(AREE)].rename(columns=AREE).to_string(float_format=lambda x: f"{x:+,.0f}"))
+    chk = prof[prof.classe_eta <= 45].groupby(["territorio", "periodo"]).saldo.sum()
+    hv3 = hv[hv.gruppo.isin(["0-14", "35-49"])].groupby(["territorio", "periodo"]).saldo.sum()
+    c15 = prof[prof.classe_eta == 15].groupby(["territorio", "periodo"]).saldo.sum()
+    c2034 = hv[hv.gruppo == "20-34"].set_index(["territorio", "periodo"]).saldo
+    check(np.allclose(chk, hv3 + c15 + c2034), "0-14 + 15-19 + 20-34 + 35-49 = somma delle classi 0-49")
+
     if not ok:
         sys.exit("\nSTOP: almeno un controllo non è passato, output non scritti.")
+    sa.to_csv(CLEAN / "approfondimenti_scarto_annuale.csv", index=False)
+    ss.to_csv(CLEAN / "approfondimenti_scarto_annuale_sintesi.csv", index=False)
+    hv.to_csv(CLEAN / "approfondimenti_h1_volumi_eta.csv", index=False)
     sp.to_csv(CLEAN / "approfondimenti_scarto_periodi.csv", index=False)
     vol.to_csv(CLEAN / "approfondimenti_volumi.csv", index=False)
     cor.to_csv(CLEAN / "approfondimenti_correzioni.csv", index=False)
@@ -280,7 +357,8 @@ def main():
     h1.to_csv(CLEAN / "approfondimenti_h1_profili.csv", index=False)
     print("\nscritti: approfondimenti_scarto_periodi.csv, approfondimenti_volumi.csv, "
           "approfondimenti_correzioni.csv, approfondimenti_w_torino_milano.csv, "
-          "approfondimenti_h1_profili.csv")
+          "approfondimenti_h1_profili.csv, approfondimenti_scarto_annuale.csv, "
+          "approfondimenti_scarto_annuale_sintesi.csv, approfondimenti_h1_volumi_eta.csv")
 
 
 if __name__ == "__main__":

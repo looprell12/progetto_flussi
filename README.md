@@ -8,20 +8,31 @@ Ogni numero di questo testo è prodotto da uno script del repository: la tabella
 
 **Quanto il calo dei bambini di 0-5 anni a Torino si discosta dall'andamento nazionale, e quanto di quello scarto dipende da famiglie che si spostano verso la cintura?**
 
-- **Lo scarto con l'Italia è nullo.** Dal 1° gennaio 2008 al 1° gennaio 2025 i bambini di 0-5 anni calano del 27,7% a Torino e del 27,7% in Italia: lo scarto è di +0,1 punti log ×100. È un risultato negativo, e la seconda parte della domanda, riferita all'Italia, non ha uno scarto da spiegare.
+- **Lo scarto con l'Italia è nullo.** Dal 1° gennaio 2008 al 1° gennaio 2025 i bambini di 0-5 anni calano del 27,7% a Torino e del 27,7% in Italia: lo scarto è di +0,1 punti log ×100. È un risultato negativo, e la seconda parte della domanda, riferita all'Italia, non ha uno scarto da spiegare. Torino segue l'Italia componente per componente (tabella sotto).
 - **Lo spostamento verso la cintura riguarda il livello, non l'andamento.** A Torino ci sono sempre meno bambini di quanti ne nascono in città (il rapporto R resta tra 0,936 e 0,979), nella cintura sempre di più (tra 1,024 e 1,037). Ma il rapporto di Torino è quasi costante nel tempo, quindi non contribuisce al calo.
 - **Lo scarto esiste rispetto a Milano** (−13,3 punti), dove i bambini calano solo del 17,4%. È associato quasi tutto al saldo migratorio delle donne di 15-49 anni: Milano ne attira molte più di Torino.
 
-![Bambini di 0-5 anni, indice 2008 = 100](figures/bambini_0_5.png)
+Variazione dei bambini di 0-5 anni dal 1/1/2008 al 1/1/2025, in punti log ×100, divisa nelle tre componenti del metodo (Δln C = W + f + R; vedi il metodo):
 
-*Fonte: [`data/clean/componenti_bambini.csv`](data/clean/componenti_bambini.csv), [`src/06_scomposizione.py`](src/06_scomposizione.py).*
+| Area | Δln C | W (donne 15-49) | f (nascite per donna) | R (bambini rimasti) |
+| --- | --- | --- | --- | --- |
+| Torino | −32,4 | −15,0 | −19,5 | +2,0 |
+| Italia | −32,5 | −14,3 | −19,5 | +1,4 |
+| Nord-ovest | −30,1 | −11,6 | −19,9 | +1,4 |
+| Milano | −19,1 | +3,5 | −25,1 | +2,5 |
+| Cintura | −37,2 | −17,5 | −20,2 | +0,5 |
+| Resto della Città metropolitana | −38,8 | −15,8 | −23,7 | +0,6 |
+
+*Fonte: [`data/clean/scarto_torino.csv`](data/clean/scarto_torino.csv) e [`data/clean/componenti_bambini.csv`](data/clean/componenti_bambini.csv), [`src/06_scomposizione.py`](src/06_scomposizione.py).*
+
+![Bambini di 0-5 anni, indice 2008 = 100](figures/bambini_0_5.png)
 
 ## Ipotesi
 
 | Ipotesi | Esito |
 | --- | --- |
-| H1. Le famiglie con bambini lasciano Torino per la cintura | Coerente con i dati, in modo indiretto: Torino perde bambini per saldo migratorio, la cintura ne guadagna. Ma l'associazione tocca il livello dei bambini, non il loro calo |
-| H2. Torino riceve adulti giovani da fuori area | Compatibile: il saldo degli adulti di 25-44 anni di Torino è positivo in tutti i periodi. La provenienza per età non si osserva, quindi l'ipotesi non è verificata |
+| H1. Le famiglie con bambini lasciano Torino per la cintura | Coerente con i dati, in modo indiretto: nel 2012-2018 Torino perde insieme bambini di 0-14 anni e adulti di 35-49 anni, l'età prevalente dei loro genitori, in volumi simili, mentre la cintura guadagna in entrambe le classi. L'associazione tocca il livello dei bambini, non il loro calo |
+| H2. Torino riceve adulti giovani da fuori area | Compatibile nel 2008-2018: il saldo degli adulti di 25-44 anni di Torino è positivo. I saldi del 2019-2024 cadono negli anni dell'aggiustamento statistico. La provenienza per età non si osserva, quindi l'ipotesi non è verificata |
 | H3. Gli arrivi fanno salire i prezzi e allontanano le famiglie | Non affrontata: la fase sui prezzi delle case non è stata svolta |
 
 ## Dati e perimetro
@@ -60,7 +71,7 @@ Scarto di Torino rispetto a ciascuna area, 1/1/2008 → 1/1/2025, punti log ×10
 
 *Fonte: [`data/clean/scarto_torino.csv`](data/clean/scarto_torino.csv), [`src/06_scomposizione.py`](src/06_scomposizione.py).*
 
-Lo scarto nullo con l'Italia non nasconde scarti opposti nei due periodi: +1,9 punti nel 2008-2018, −1,7 nel passaggio 2018→2019, quando cambia la fonte, e −0,1 nel 2019-2025. Nel passaggio di fonte R contribuisce per −0,7 punti, un'ampiezza simile a quella dell'anno dopo (+0,8 nel 2019→2020): il cambio di fonte non introduce un salto anomalo. *Fonte: [`data/clean/approfondimenti_scarto_periodi.csv`](data/clean/approfondimenti_scarto_periodi.csv), [`src/07_approfondimenti.py`](src/07_approfondimenti.py).*
+Nei sottoperiodi lo scarto con l'Italia ha segni opposti: +1,9 punti nel 2008-2018, −1,7 nel passaggio 2018→2019, quando cambia la fonte, e −0,1 nel 2019-2025. Il −1,67 del 2018→2019 è la variazione annuale più negativa della serie 2009-2025: nel 2009-2018 le variazioni annuali dello scarto hanno media +0,19 e deviazione standard 0,60. Viene per metà da f (−0,83) e per metà da R (−0,71); per R la deviazione standard annuale del 2009-2018 è 0,43. In ogni sottoperiodo, comunque, lo scarto resta sotto 2 punti, su un calo di 32,4 punti. *Fonte: [`data/clean/approfondimenti_scarto_periodi.csv`](data/clean/approfondimenti_scarto_periodi.csv) e [`data/clean/approfondimenti_scarto_annuale_sintesi.csv`](data/clean/approfondimenti_scarto_annuale_sintesi.csv), [`src/07_approfondimenti.py`](src/07_approfondimenti.py).*
 
 ### 2. Un livello più basso, non un calo più forte
 
@@ -69,6 +80,8 @@ R misura quanti bambini nati restano residenti. A Torino è sempre sotto 1, tra 
 La mappa mostra lo stesso quadro comune per comune. Con i flussi 2008-2017 Torino ha un rapporto tra coorti di 0,95, e 30 unità della cintura su 36 sono sopra 1. Con i flussi 2019-2023 Torino arriva a 1,00 e le unità sopra 1 sono 29; questa finestra contiene però il 2020-2021 e gli anni dell'aggiustamento statistico (vedi i limiti). *Fonte: [`data/clean/mappa_coorti.csv`](data/clean/mappa_coorti.csv), [`src/08_mappa_coorti.py`](src/08_mappa_coorti.py).*
 
 ![Rapporti tra coorti per comune](figures/mappa_coorti.png)
+
+Il guadagno migratorio non basta però alla cintura: dal 2008 al 2025 la cintura e il resto della Città metropolitana perdono più bambini di Torino, in proporzione (−31,1% e −32,2% contro −27,7%). Lo scarto tra cintura e Torino è quasi nullo nel 2008-2018 (−0,1 punti) e si apre nel 2019-2025 (−5,9 punti, di cui R −3,4 e f −2,5). Il secondo periodo coincide con gli anni dell'aggiustamento statistico, quindi lo scarto non si interpreta. *Fonte: [`data/clean/componenti_bambini.csv`](data/clean/componenti_bambini.csv), [`data/clean/approfondimenti_scarto_periodi.csv`](data/clean/approfondimenti_scarto_periodi.csv).*
 
 ### 3. Lo scarto con Milano: le donne di 15-49 anni
 
@@ -82,7 +95,7 @@ Per Milano e per il Nord-ovest la componente W copre da sola la maggior parte de
 
 *Fonte: [`data/clean/approfondimenti_w_torino_milano.csv`](data/clean/approfondimenti_w_torino_milano.csv), [`src/07_approfondimenti.py`](src/07_approfondimenti.py).*
 
-Il ricambio generazionale è quasi uguale nelle due città. La differenza è associata alle migrazioni: entrambe attraggono donne in età fertile, ma Milano circa il doppio di Torino, in proporzione. Le altre componenti, descritte e basta: f è più favorevole a Torino (+5,6 punti), ma dipende anche dalla struttura per età dentro i 15-49 anni; R oscilla molto tra i periodi (−9,9 nel 2008-2019, +9,4 nel 2019-2025) e cambia quando si tolgono il 2020-2021 (−6,2), in coincidenza con il cambio di fonte e con un aggiustamento statistico grande per Milano. Il saldo per età non è calcolabile per il Nord-ovest, dove gli scambi interni all'area non compaiono, quindi lì W non si scompone.
+Il ricambio generazionale è quasi uguale nelle due città. La differenza è associata alle migrazioni: entrambe attraggono donne in età fertile, ma Milano circa il doppio di Torino, in proporzione. Le altre componenti, descritte e basta: f è più favorevole a Torino (+5,6 punti), ma dipende anche dalla struttura per età dentro i 15-49 anni; R oscilla molto tra i periodi (−9,9 nel 2008-2019, +9,4 nel 2019-2025) e cambia quando si tolgono il 2020-2021 (−6,2), in coincidenza con il cambio di fonte e con un aggiustamento statistico grande per Milano. Una parte del saldo delle donne cade negli anni dell'aggiustamento statistico (2019-2024): il 15% per Torino e il 9% per Milano. Il saldo per età non è calcolabile per il Nord-ovest, dove gli scambi interni all'area non compaiono, quindi lì W non si scompone.
 
 ### 4. H1: volumi e profili per età
 
@@ -100,9 +113,22 @@ Nel 2008-2018 il guadagno della cintura vale 0,44 volte la perdita di Torino, qu
 
 ![Profili per età del saldo migratorio](figures/profili_eta.png)
 
-*Fonte: [`data/clean/profili_eta.csv`](data/clean/profili_eta.csv), [`src/05_profili_eta.py`](src/05_profili_eta.py); segni in [`data/clean/approfondimenti_h1_profili.csv`](data/clean/approfondimenti_h1_profili.csv).*
+I genitori di bambini di 0-14 anni hanno soprattutto 35-49 anni. Saldo migratorio per periodo, somma degli anni, in tre grandi classi di età:
 
-Se H1 fosse l'unico movimento, Torino avrebbe saldi negativi insieme a 0-4 anni e a 30-39 anni (i genitori). Non succede in nessun periodo. A 0-4 anni il tasso di Torino è negativo (−14,3 per 1.000 nel 2012-2018, −2,6 nel 2019-2024, −3,3 senza 2020-2021), ma a 30-39 anni è positivo (+1,3, +13,2, +18,0); solo a 35-39 anni nel 2012-2018 è negativo (−5,8). La cintura è invece positiva in tutte e due le classi in ogni periodo (0-4 anni: +7,9, +10,2, +9,6; 30-39 anni: +6,9, +6,9, +8,3). Una lettura compatibile, come associazione: a Torino le partenze delle famiglie si sommano agli arrivi di giovani adulti (H2), che a 30-39 anni prevalgono. Il saldo degli adulti di 25-44 anni di Torino è positivo: +13.958 nel 2008-2018, +23.391 nel 2019-2024, +20.080 senza 2020-2021.
+| Periodo | Area | 0-14 anni | 20-34 anni | 35-49 anni |
+| --- | --- | --- | --- | --- |
+| 2012-2018 | Torino | −6.854 | +19.777 | −7.606 |
+| 2012-2018 | Cintura | +2.211 | +4.399 | +2.539 |
+| 2012-2018 | Resto della Città metropolitana | +735 | +3.312 | +2.376 |
+| 2019-2024 | Torino | −317 | +31.122 | +343 |
+| 2019-2024 | Cintura | +2.281 | +2.599 | +1.778 |
+| 2019-2024 | Resto della Città metropolitana | +4.356 | +2.492 | +5.553 |
+
+*Fonte: [`data/clean/approfondimenti_h1_volumi_eta.csv`](data/clean/approfondimenti_h1_volumi_eta.csv) (anche senza 2020-2021), dai profili di [`data/clean/profili_eta.csv`](data/clean/profili_eta.csv), [`src/05_profili_eta.py`](src/05_profili_eta.py) e [`src/07_approfondimenti.py`](src/07_approfondimenti.py).*
+
+Nel 2012-2018 Torino perde insieme bambini e adulti di 35-49 anni, in volumi simili, e guadagna giovani di 20-34 anni; la cintura guadagna in tutte e tre le classi. È il quadro atteso da H1 (famiglie che lasciano la città) insieme a H2 (giovani adulti che arrivano). Nel 2019-2024 le perdite di Torino a 0-14 e 35-49 anni quasi spariscono, ma i saldi cadono negli anni dell'aggiustamento statistico e non si confrontano con il periodo precedente.
+
+Per H2, la prova è il 2008-2018: il saldo degli adulti di 25-44 anni di Torino è positivo, +13.958. Nel 2019-2024 è +23.391 (+20.080 senza 2020-2021), ma 4 anni su 6 superano la soglia dell'aggiustamento statistico. *Fonte: [`data/clean/approfondimenti_volumi.csv`](data/clean/approfondimenti_volumi.csv).*
 
 ## Limiti
 
@@ -115,10 +141,20 @@ Se H1 fosse l'unico movimento, Torino avrebbe saldi negativi insieme a 0-4 anni 
 
 ## Riproducibilità
 
+Windows:
+
 ```
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe src/01_comuni.py      # poi 02, 03, ... fino a 09, in ordine
+```
+
+macOS e Linux:
+
+```
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+for s in src/0*.py; do .venv/bin/python "$s" || break; done
 ```
 
 Gli script 01-03 scaricano da soli i file ISTAT e della Città metropolitana in `data/raw/` (escluso da git). Gli script 04 (tavole di mortalità) e 08 (confini) si fermano se manca un file e indicano l'indirizzo da cui scaricarlo a mano. Ogni script stampa i propri controlli e si ferma se uno non passa.

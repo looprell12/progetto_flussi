@@ -30,7 +30,7 @@ README = ROOT / "README.md"
 # perimetro, soglie e unità di misura fissate nel progetto, numerazione dei passi
 CONSENTITI = (
     {str(a) for a in range(2002, 2027)}
-    | {"0", "4", "5", "9", "14", "15", "25", "29", "30", "34", "35", "39", "44", "45", "49",
+    | {"0", "4", "5", "9", "14", "15", "20", "25", "29", "30", "34", "35", "39", "44", "45", "49",
        "50", "64", "100"}                                    # età e classi
     | {"001272", "015146", "001", "015"}                     # codici ISTAT
     | {"1", "2", "3", "4", "6", "7", "8", "9"}               # passi, componenti, finestra di 6 anni
@@ -60,12 +60,20 @@ def costruisci():
     comp = pd.read_csv(CLEAN / "componenti_bambini.csv", dtype={"territorio": str})
     tot = comp[comp.cittadinanza == "totale"].set_index(["territorio", "anno"])
     for terr, nome in [("001272", "torino"), ("italia", "italia"), ("015146", "milano"),
-                       ("nord_ovest", "nord_ovest"), ("cintura", "cintura")]:
+                       ("nord_ovest", "nord_ovest"), ("cintura", "cintura"),
+                       ("resto_cm", "resto_cm")]:
         c0, c1 = tot.loc[(terr, 2008), "C"], tot.loc[(terr, 2025), "C"]
         add(f"C_{nome}_2008", c0, 0, "componenti_bambini.csv", "06_scomposizione.py", False)
         add(f"C_{nome}_2025", c1, 0, "componenti_bambini.csv", "06_scomposizione.py", False)
         add(f"var_pct_C_{nome}_2008_2025", 100 * (c1 / c0 - 1), 1, "componenti_bambini.csv",
             "06_scomposizione.py", descr="variazione % dei bambini 0-5, 1/1/2008 -> 1/1/2025")
+    for terr, nome in [("cintura", "cintura"), ("resto_cm", "resto_cm")]:
+        d = 100 * np.log(tot.loc[terr].loc[2025, ["C", "W", "f", "R"]]
+                         / tot.loc[terr].loc[2008, ["C", "W", "f", "R"]])
+        for comp_, x in d.items():
+            add(f"dlnC_{nome}_2008-2025_{'scarto_totale' if comp_ == 'C' else comp_}", x, 1,
+                "componenti_bambini.csv", "06_scomposizione.py",
+                descr="variazione 1/1/2008 -> 1/1/2025, punti log x 100")
     for terr, nome in [("001272", "torino"), ("cintura", "cintura"), ("resto_cm", "resto_cm")]:
         r = tot.loc[terr].loc[2008:2025, "R"]
         add(f"R_{nome}_min", r.min(), 3, "componenti_bambini.csv", "06_scomposizione.py", False)
@@ -84,10 +92,20 @@ def costruisci():
         add(f"dlnC_{nomi[r.confronto]}_{per}_{r.componente}", r.confronto_valore, 1,
             "scarto_torino.csv", "06_scomposizione.py", descr="area di confronto, punti log x 100")
     sp = pd.read_csv(CLEAN / "approfondimenti_scarto_periodi.csv")
+    pref = {"torino_meno_italia": "scarto_italia_periodo", "cintura_meno_torino": "cintura_torino"}
     for r in sp.itertuples():
         per = r.periodo.split(" ")[0]
-        add(f"scarto_italia_periodo_{per}_{r.componente}", r.contributo, 1,
+        add(f"{pref[r.confronto]}_{per}_{r.componente}", r.contributo, 1,
             "approfondimenti_scarto_periodi.csv", "07_approfondimenti.py", descr="punti log x 100")
+    ss = pd.read_csv(CLEAN / "approfondimenti_scarto_annuale_sintesi.csv")
+    for r in ss.itertuples():
+        f_, s_ = "approfondimenti_scarto_annuale_sintesi.csv", "07_approfondimenti.py"
+        add(f"annuale_{r.componente}_media_2009_2018", r.media_2009_2018, 2, f_, s_)
+        add(f"annuale_{r.componente}_dev_std_2009_2018", r.dev_std_2009_2018, 2, f_, s_, False)
+        add(f"annuale_{r.componente}_2018_2019", r.valore_2018_2019, 2, f_, s_)
+        add(f"annuale_{r.componente}_rango_2018_2019", r.rango_2018_2019, 0, f_, s_, False,
+            "1 = variazione annuale più negativa del 2009-2025")
+        add(f"annuale_{r.componente}_anni_serie", r.anni_serie, 0, f_, s_, False)
 
     # --- donne 15-49: ricambio generazionale e saldo ---
     w = pd.read_csv(CLEAN / "approfondimenti_w_torino_milano.csv", dtype={"territorio": str})
@@ -97,6 +115,9 @@ def costruisci():
             add(f"W_{n}_{col}", getattr(r, col), 1, "approfondimenti_w_torino_milano.csv",
                 "07_approfondimenti.py", descr="punti log x 100")
         if n != "torino_meno_milano":
+            add(f"W_{n}_quota_saldo_anni_aggiustamento_pct", r.quota_saldo_anni_aggiustamento_pct,
+                0, "approfondimenti_w_torino_milano.csv", "07_approfondimenti.py", False,
+                "% del saldo delle donne 15-49 che cade negli anni 2019-2024")
             add(f"W_{n}_2008", r.W_2008, 0, "approfondimenti_w_torino_milano.csv",
                 "07_approfondimenti.py", False)
             add(f"W_{n}_2025", r.W_2025, 0, "approfondimenti_w_torino_milano.csv",
@@ -142,6 +163,13 @@ def costruisci():
         per = r.periodo.replace(" senza 2020-2021", "_senza_2020_2021").replace("-", "_")
         add(f"profilo_{n4[r.territorio]}_{per}_{r.classe}", r.tasso_per_1000, 1,
             "approfondimenti_h1_profili.csv", "07_approfondimenti.py", descr="per 1.000")
+
+    hv = pd.read_csv(CLEAN / "approfondimenti_h1_volumi_eta.csv", dtype={"territorio": str})
+    for r in hv.itertuples():
+        per = r.periodo.replace(" senza 2020-2021", "_senza_2020_2021").replace("-", "_")
+        add(f"vol_eta_{n4[r.territorio]}_{per}_{r.gruppo}", r.saldo, 0,
+            "approfondimenti_h1_volumi_eta.csv", "07_approfondimenti.py",
+            descr="saldo migratorio, somma degli anni del periodo")
 
     # --- mappa ---
     mp = pd.read_csv(CLEAN / "mappa_coorti.csv", dtype={"unita": str})
