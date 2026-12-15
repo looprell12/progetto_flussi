@@ -44,6 +44,7 @@ Solo dati pubblici scaricabili senza richiesta.
 | Bilancio demografico per comune | ISTAT, demo.istat.it | L'aggiustamento statistico è una voce a sé, non va distribuito sugli altri flussi |
 | Pendolarismo origine-destinazione | ISTAT, ARCH.I.M.E.DE. | 2013-2023, solo per la fase 2 |
 | Tavole di mortalità provinciali complete | ISTAT, demo.istat.it | Provincia di Torino per Torino e cintura, provincia di Milano per Milano. Per anno, sesso ed età singola |
+| Confini dei comuni, versione generalizzata | ISTAT, Confini delle unità amministrative a fini statistici | Solo per la mappa dei rapporti tra coorti |
 | Prezzi delle case | Agenzia Entrate OMI, versione onData | Solo per la fase 3 |
 | Abitazioni e famiglie | Censimento ISTAT per sezione | Solo per la fase 3 |
 
@@ -102,6 +103,6 @@ figures/       figure finali del README
 
 Aggiorna questa sezione a fine sessione: ultimo passo completato, prossimo passo, problemi aperti.
 
-- Ultimo passo completato: passo 7, approfondimenti prima del README (src/07_approfondimenti.py -> data/clean/approfondimenti_*.csv): scarto Torino - Italia per periodi, volumi con resto_cm, verifica della mortalità stimata e aggiustamento, ricambio generazionale delle donne 15-49 per Torino e Milano, segni dei profili per H1. resto_cm aggiunto ai passi 2-6. Commit 90a2d31 contiene i passi 1-6; il passo 7 e le modifiche per resto_cm non sono ancora committati.
-- Prossimo passo: commit del passo 7, poi README (2-4 pagine) con domanda, risultati e limiti dichiarati; poi le figure mancanti (mappa dei rapporti tra coorti).
+- Ultimo passo completato: passo 8, mappa dei rapporti tra coorti (src/08_mappa_coorti.py -> figures/mappa_coorti.png, data/clean/mappa_coorti.csv; confini ISTAT 2025). Prima: passo 7, approfondimenti prima del README (src/07_approfondimenti.py -> data/clean/approfondimenti_*.csv): scarto Torino - Italia per periodi, volumi con resto_cm, verifica della mortalità stimata e aggiustamento, ricambio generazionale delle donne 15-49 per Torino e Milano, segni dei profili per H1. resto_cm aggiunto ai passi 2-6. Commit 90a2d31 (passi 1-6) e 2b4c9ba (passo 7 e resto_cm).
+- Prossimo passo: passo 9, README in italiano (2-4 pagine) con domanda, risultati e limiti dichiarati.
 - Problemi aperti: data di costituzione di Mappano (ISTAT 18/04/2017, indicazioni di progetto 21/02/2017); file ISTAT delle variazioni aggiornato solo fino al 2024; dimensione in git dei file di data/clean (popolazione.csv, saldo_eta.csv); correzioni statistiche non separabili nel 2002-2018 e aggiustamento sopra il 25% per Torino nel 2019-2022; mortalità stimata sottostimata del 6,6% per resto_cm; altri motivi non disponibili nel bilancio ricostruito
